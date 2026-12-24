@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萌宠消消乐 · 森林闯关</title>
+<link rel="icon" href="assets/logo.webp">
+<link rel="stylesheet" href="game.css">
+<script defer src="engine.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fffba2"/><stop offset=".5" stop-color="#ffdb20"/><stop offset="1" stop-color="#ff9704"/></linearGradient>
+ <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ffba9a"/><stop offset=".38" stop-color="#ff5040"/><stop offset="1" stop-color="#bf1734"/></linearGradient>
+ <linearGradient id="mint" x2="0" y2="1"><stop stop-color="#b7fff9"/><stop offset=".5" stop-color="#0cd9da"/><stop offset="1" stop-color="#2381de"/></linearGradient>
+ <symbol id="star" viewBox="0 0 64 64">
+ <path d="M27 8Q32 -2 37 8L44 21 58 23Q66 25 60 32L50 42 52 56Q53 64 45 60L32 53 19 60Q11 64 12 55L14 42 4 32Q-2 25 6 23L21 21Z" stroke="#ba651d" stroke-width="3.5" fill="url(#gold)"/>
+ <path d="M11 28L25 26 32 11" stroke="white" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="leaf" viewBox="0 0 100 90">
+ <g stroke="#386725" stroke-width="3" stroke-linejoin="round">
+ <path fill="#60b818" d="M10 76Q-4 22 53 3Q65 63 10 76Z"/><path fill="#a7df24" d="M12 77Q39 16 96 44Q73 93 12 77Z"/></g>
+ <path fill="#318627" d="M9 81Q18 57 42 22L20 69Q43 52 79 52Q38 61 18 83Z"/>
+ <path stroke="#e1ff75" stroke-width="5" stroke-linecap="round" d="M18 36Q24 24 39 17M57 43L67 42" fill="none"/></symbol>
+ <symbol id="map" viewBox="0 0 64 64">
+ <path fill="#ffcf5a" stroke="#89411d" stroke-width="4" stroke-linejoin="round" d="M4 16L23 9 41 16 60 9V49L41 56 23 49 4 56Z"/>
+ <path fill="#ffed92" d="M23 11L41 18V54L23 47Z"/>
+ <path d="M12 42Q10 29 26 37T49 31" stroke="#ab642f" stroke-width="4" fill="none" stroke-dasharray="5 3"/>
+ <path fill="url(#red)" stroke="#9c3619" stroke-width="2.6" d="M42 35Q19 14 32 6C46 -4 69 9 42 35Z"/><circle cx="42" cy="14" r="5" fill="#fffcce"/></symbol>
+ <symbol id="sound" viewBox="0 0 64 64"><path fill="currentColor" d="M6 21H16L31 8Q36 4 36 12V52Q36 60 31 56L16 43H6Q2 43 2 39V25Q2 21 6 21"/>
+ <path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="6" d="M44 22Q52 32 44 42M52 13Q66 32 52 51"/></symbol>
+ <symbol id="pause" viewBox="0 0 64 64"><rect x="11" y="8" width="16" height="48" rx="6" fill="currentColor"/><rect x="37" y="8" width="16" height="48" rx="6" fill="currentColor"/></symbol>
+ <symbol id="hammer" viewBox="0 0 72 72">
+ <g transform="rotate(36 36 36)" stroke-width="3.2" stroke-linejoin="round">
+ <rect x="29" y="24" width="14" height="46" fill="url(#gold)" stroke="#923714" rx="6"/><path stroke="#ffeab0" stroke-width="3" d="M34 41V63"/>
+ <rect x="10" y="8" width="52" height="27" rx="6" fill="url(#red)" stroke="#99232d"/>
+ <rect x="6" y="6" width="11" height="31" fill="url(#gold)" stroke="#b65a10" rx="4"/><rect x="55" y="6" width="11" height="31" fill="url(#gold)" stroke="#b65a10" rx="4"/>
+ <path stroke="#ffe5d1" stroke-linecap="round" d="M22 14H32"/><use href="#star" x="26" y="12" width="20" height="20"/></g></symbol>
+ <symbol id="shuffle" viewBox="0 0 72 72">
+ <path d="M7 24Q27 4 47 16L46 7Q46 2 51 5L66 27Q68 31 64 32L40 36Q35 36 38 32L42 26Q27 16 11 30Q3 34 7 24Z" stroke="#145495" stroke-width="3" fill="url(#mint)"/>
+ <path d="M65 48Q45 68 25 56L26 65Q26 70 21 67L6 45Q4 41 8 40L32 36Q37 36 34 40L30 46Q45 56 61 42Q69 38 65 48Z" stroke="#31841e" stroke-width="3" fill="#83dc2b"/>
+ <path d="M15 21Q25 13 36 16M39 54Q50 55 60 47" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="hint" viewBox="0 0 72 72">
+ <path d="M27 52Q26 46 21 41C6 23 21 9 36 9S66 23 51 41Q46 46 45 52Z" fill="url(#gold)" stroke="#b05c15" stroke-width="3.5"/>
+ <path d="M24 28Q24 21 33 18" stroke="white" stroke-width="6" stroke-linecap="round" fill="none"/>
+ <path d="M35 51L30 35 36 39 42 35 38 51" fill="none" stroke="#ee8a1b" stroke-width="3"/>
+ <rect x="30" y="56" width="12" height="12" rx="5" fill="#733728"/>
+ <rect x="25" y="50" width="22" height="13" rx="5" stroke="#544078" stroke-width="3" fill="url(#mint)"/>
+ <path d="M8 13L12 17M60 17L64 12M4 34L9 33M63 33L68 34" stroke="#ff9500" stroke-width="5" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+<div class="scene"></div>
+<nav>
+ <button id="mapBtn" aria-label="选择关卡" title="选择关卡"><svg><use href="#map"/></svg></button>
+ <button id="audioBtn" aria-label="音效" title="音效"><svg><use href="#sound"/></svg></button>
+ <button id="pauseBtn" aria-label="暂停和玩法说明" title="暂停和玩法说明"><svg><use href="#pause"/></svg></button>
+</nav>
+<main>
+ <aside>
+  <img class="logo" src="assets/logo.webp" alt="萌宠消消乐" draggable="false">
+  <section class="panel">
+    <h1 id="level"></h1>
+    <div class="steps">剩余步数<strong id="steps"></strong></div>
+    <div class="goals"><div class="label">收集目标</div><div id="targets"></div></div>
+    <div class="score">得分 <b id="score">0</b><div id="meter"><div></div></div></div>
+  </section>
+ </aside>
+ <div class="frame">
+  <div id="board" role="group" aria-label="消除棋盘"></div>
+  <svg class="sprig"><use href="#leaf"/></svg><svg class="sprig second"><use href="#leaf"/></svg>
+  <div id="fx"></div><div id="toast" role="status"></div>
+ </div>
+ <div class="tools">
+  <button id="smash" title="敲掉一只萌宠，不消耗步数"><span><svg><use href="#hammer"/></svg><i>3</i></span>小木锤</button>
+  <button id="mix" title="重新排列棋盘，不消耗步数"><span><svg><use href="#shuffle"/></svg><i>2</i></span>洗牌</button>
+  <button id="tip" title="提示一对可交换的萌宠"><span><svg><use href="#hint"/></svg></span>提示</button>
+ </div>
+</main>
+<dialog aria-labelledby="title"><div class="popup"></div></dialog>
+<audio id="pop" src="assets/pop.wav" preload="auto"></audio>
+</body>
+</html>
